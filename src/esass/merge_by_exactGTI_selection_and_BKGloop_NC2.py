@@ -184,12 +184,12 @@ for sky_tile in sky_map_hdu[(sky_map_hdu['OWNER']==2)|(sky_map_hdu['OWNER']==0)]
 	data_A_oversampled = vstack((np.array(agn_oversampled)))
 	id_A_shuffle = np.arange(len(data_A_oversampled))
 	np.random.shuffle(id_A_shuffle)
-	data_A = data_A_oversampled[id_A_shuffle]
+	data_A_oversampled = data_A_oversampled[id_A_shuffle]
 	data_A_oversampled['is_in_unique_area'] =(data_A_oversampled['RA']>=sky_tile['RA_MIN'])& (data_A_oversampled['RA']<=sky_tile['RA_MAX'])& (data_A_oversampled['DEC']>=sky_tile['DE_MIN'])& (data_A_oversampled['DEC']<=sky_tile['DE_MAX'])
 	data_C_oversampled = vstack((np.array(clu_oversampled)))
 	id_C_shuffle = np.arange(len(data_C_oversampled))
 	np.random.shuffle(id_C_shuffle)
-	data_C = data_C_oversampled[id_C_shuffle]
+	data_C_oversampled = data_C_oversampled[id_C_shuffle]
 	data_C_oversampled['is_in_unique_area'] =(data_C_oversampled['RA']>=sky_tile['RA_MIN'])& (data_C_oversampled['RA']<=sky_tile['RA_MAX'])& (data_C_oversampled['DEC']>=sky_tile['DE_MIN'])& (data_C_oversampled['DEC']<=sky_tile['DE_MAX'])
 	
 	print(len(data_A), len(data_C), len(data_B_oversampled), len(data_A)+len(data_C)+len(data_B_oversampled), N_ev_OBS)
